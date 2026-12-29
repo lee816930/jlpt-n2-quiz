@@ -241,10 +241,14 @@ html, body {
 
 ruby { ruby-align: center; }
 rt {
+  display: ruby-text;
   font-size: 0.5em;
   color: var(--muted);
   font-weight: 400;
+  line-height: 1;
 }
+.word-title { line-height: 2.1; }
+.options .sentence, .explanation p, .option-detail { line-height: 2.15; }
 
 .option-translation {
   display: none;

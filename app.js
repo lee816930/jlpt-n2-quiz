@@ -67,7 +67,7 @@
           <p class="q-instruction">次の語の使い方として最もよいものを、1・2・3・4から一つ選びなさい。</p>
         </div>
         <div class="word-box">
-          <div class="word-title">${q.word}<span class="word-kana">(${q.kana})</span></div>
+          <div class="word-title"><ruby>${q.word}<rt>${q.kana}</rt></ruby></div>
           <div class="word-meaning" id="meaning-${i}" hidden>意味：${q.meaning}</div>
         </div>
         <div class="options">${optionsHtml}</div>
@@ -104,6 +104,15 @@
 
     const q = session[qIndex];
     const isCorrect = st.selected + 1 === st.answerPos;
+    if (!isCorrect && window.JLPTMistakes) {
+      window.JLPTMistakes.add({
+        key: `mondai6:${q.id}:${st.answerPos}`,
+        module: "mondai6",
+        word: q.word, kana: q.kana, meaning: q.meaning,
+        selectedPos: st.selected + 1, answerPos: st.answerPos,
+        explanation: q.explanation
+      });
+    }
     const card = document.getElementById(`q-card-${qIndex}`);
     document.getElementById(`meaning-${qIndex}`).hidden = false;
 
@@ -191,5 +200,6 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  window.Mondai6 = { start: startSession };
   startSession();
 })();

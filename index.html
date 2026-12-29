@@ -3,43 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="JLPT N2 文字語彙 問題6 語彙の使い方 練習問題">
-  <title>JLPT N2 文字語彙 問題6｜語彙の使い方</title>
+  <meta name="description" content="JLPT N2 文字語彙 問題6・読解 問題11（内容理解）練習サイト">
+  <title>JLPT N2 練習｜文字語彙 問題6・読解 問題11</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reading.css">
 </head>
 <body>
-  <main class="app" id="app">
-    <header class="app-header">
+  <header class="site-header">
+    <div class="site-brand">
       <div class="badge">N2</div>
-      <div class="header-text">
-        <h1>文字語彙 問題6</h1>
-        <p class="subtitle">語彙の使い方 — 好きな順番で5問に答えられます</p>
+      <div>
+        <h1>JLPT N2 練習</h1>
+        <p>文字語彙 問題6 ／ 読解 問題11（内容理解・中文）</p>
       </div>
-    </header>
+    </div>
+    <nav class="site-nav" aria-label="メニュー">
+      <button type="button" class="nav-btn active" data-view="home">首頁</button>
+      <button type="button" class="nav-btn" data-view="mondai6">文字語彙 問題6</button>
+      <button type="button" class="nav-btn" data-view="mondai11">讀解 問題11</button>
+      <button type="button" class="nav-btn" data-view="mistakes">錯題本 <span id="mistakeCount" class="nav-count">0</span></button>
+    </nav>
+  </header>
 
-    <section class="progress-bar" id="progressBar">
-      <div class="progress-info">
-        <span id="progressText">回答済み 0 / 5 問</span>
-        <span id="scoreText">正解 0 問</span>
+  <main class="app">
+    <!-- 首頁 -->
+    <section class="view" id="homeView">
+      <div class="home-intro">
+        <h2>歡迎使用 JLPT N2 練習</h2>
+        <p>手機、電腦都能順暢作答；答錯的題目會自動收錄到錯題本。</p>
       </div>
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="home-cards">
+        <button type="button" class="home-card" data-go="mondai6">
+          <span class="hc-tag">文字語彙 問題6</span>
+          <h3>語彙の使い方</h3>
+          <p>50 題題庫，每次隨機 5 題，自動混合難易度。5 題同頁、可跳著作答，送出後顯示意味、翻譯與各例句詳解。</p>
+          <span class="hc-cta">進入問題6練習 →</span>
+        </button>
+        <button type="button" class="home-card home-card-primary" data-go="mondai11">
+          <span class="hc-tag">読解 問題11</span>
+          <h3>內容理解・中文</h3>
+          <p>30 篇原創文章／90 題。每次 3 篇、可自由切換，送出後展開解析、全文翻譯與單字注釋，支援振假名開關。</p>
+          <span class="hc-cta">進入 N2 問題 11 測驗 →</span>
+        </button>
+      </div>
+      <div class="home-foot">
+        <button type="button" class="btn btn-secondary" data-go="mistakes">檢視錯題本</button>
+      </div>
     </section>
 
-    <section class="question-list" id="questionList"></section>
+    <!-- 文字語彙 問題6 -->
+    <section class="view" id="mondai6View" hidden>
+      <header class="app-header">
+        <div class="badge">N2</div>
+        <div class="header-text">
+          <h1>文字語彙 問題6</h1>
+          <p class="subtitle">語彙の使い方 — 好きな順番で5問に答えられます</p>
+        </div>
+      </header>
 
-    <div class="finish-bar" id="finishBar">
-      <p class="finish-note">未回答の問題は不正解として扱われます。</p>
-      <button class="btn btn-primary" type="button" id="finishBtn">結果発表を見る</button>
-    </div>
+      <section class="progress-bar" id="progressBar">
+        <div class="progress-info">
+          <span id="progressText">回答済み 0 / 5 問</span>
+          <span id="scoreText">正解 0 問</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </section>
 
-    <section class="card result-area" id="resultArea" hidden></section>
+      <section class="question-list" id="questionList"></section>
+
+      <div class="finish-bar" id="finishBar">
+        <p class="finish-note">未回答の問題は不正解として扱われます。</p>
+        <button class="btn btn-primary" type="button" id="finishBtn">結果発表を見る</button>
+      </div>
+
+      <section class="card result-area" id="resultArea" hidden></section>
+    </section>
+
+    <!-- 読解 問題11 -->
+    <section class="view furigana-on" id="mondai11View" hidden>
+      <div class="r11-toolbar">
+        <div class="r11-title"><span class="r11-tag">読解</span><h2>問題11｜內容理解・中文</h2></div>
+        <div class="r11-tools">
+          <button class="tool-btn on" type="button" id="furiganaToggle">隱藏振假名</button>
+          <button class="tool-btn mobile-only" type="button" id="articleToggle">收合文章</button>
+          <button class="tool-btn" type="button" id="newSessionBtn">重新出題</button>
+        </div>
+      </div>
+
+      <section class="r11-progress">
+        <div class="progress-info">
+          <span id="r11ProgressText">送出 0 / 3 篇</span>
+          <span id="r11ScoreText">正解 0 / 9 題</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="r11ProgressFill"></div></div>
+      </section>
+
+      <div class="r11-tabs" id="r11Tabs"></div>
+      <div class="r11-warning" id="r11Warning" hidden></div>
+
+      <div class="r11-layout">
+        <article class="card r11-passage" id="r11Passage"></article>
+        <section class="r11-questions" id="r11Questions"></section>
+      </div>
+
+      <div class="r11-bottom">
+        <button class="btn btn-primary" type="button" id="submitArticle">送出本篇答案</button>
+        <button class="btn btn-secondary" type="button" id="prevArticle">上一篇</button>
+        <button class="btn btn-secondary" type="button" id="nextArticle">下一篇</button>
+      </div>
+      <div class="r11-feedback" id="r11Feedback"></div>
+      <button class="r11-float" type="button" id="r11Float" hidden>去答題</button>
+    </section>
+
+    <!-- 錯題本 -->
+    <section class="view" id="mistakesView" hidden>
+      <div class="mb-header"><h2>錯題本</h2><span class="mb-meta">送出後自動收錄答錯題目（localStorage）</span></div>
+      <div class="mb-filters" id="mbFilters"></div>
+      <div class="mb-list" id="mbList"></div>
+    </section>
 
     <footer class="app-footer">
-      <p>出題：難易度を自動混合（易2・中2・難1）／全50問から出題</p>
+      <p>問題6：全50問／読解 問題11：原創30篇・90問</p>
     </footer>
   </main>
 
   <script src="questions.js"></script>
+  <script src="data/n2-mondai11.js"></script>
   <script src="app.js"></script>
+  <script src="reading.js"></script>
 </body>
 </html>
